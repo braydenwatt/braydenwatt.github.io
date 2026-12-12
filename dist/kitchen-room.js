@@ -232,30 +232,28 @@ function bookCover(color) {
   return new THREE.MeshStandardMaterial({ map: texture, roughness: .86 });
 }
 
-function bookPageRules(parent, x, face, side) {
-  box(parent, x - .031, face, -.123, .166, .001, .009, '#954f40', .001);
+function bookPageRules(parent, x, face, side, color) {
+  box(parent, x - .031, face, -.123, .166, .001, .009, color, .001);
   for (const [index, width] of [.219, .195, .212, .152].entries()) {
     box(parent, x - (.219 - width) / 2, face, -.065 + index * .037,
       width, .001, .006, '#b8a181', .001);
   }
-  box(parent, x + side * .102, face, .155, .016, .001, .007, '#954f40', .001);
+  box(parent, x + side * .102, face, .155, .016, .001, .007, color, .001);
 }
 
 function recipeBook(parent, color) {
-  const original = color === '#843b33';
-  const tint = factor => '#' + new THREE.Color(color).multiplyScalar(factor).getHexString();
-  box(parent, 0, .011, 0, .377, .022, .506, original ? '#743b32' : tint(.77), .011);
+  box(parent, 0, .011, 0, .377, .022, .506, color, .011);
   const pages = group(parent, 0, 0, 0);
   pages.name = 'Recipe book page block';
   box(pages, .012, .058, -.002, .337, .040, .478, '#f1e0bb', .012);
-  bookPageRules(pages, .012, .078, 1);
-  const spine = box(parent, -.169, .048, 0, .049, .092, .502, original ? '#7e3d32' : tint(.88), .018);
+  bookPageRules(pages, .012, .078, 1, color);
+  const spine = box(parent, -.169, .048, 0, .049, .092, .502, color, .018);
   spine.name = 'Recipe book spine';
   const lid = group(parent, -.172, .084, 0);
   lid.name = 'Recipe book cover';
   box(lid, .172, .004, 0, .377, .018, .507, color, .012).userData.outline = true;
   box(lid, .176, -.027, -.002, .314, .034, .462, '#f3e5c6', .008);
-  bookPageRules(lid, .176, -.044, -1);
+  bookPageRules(lid, .176, -.044, -1, color);
   for (const y of [-.018, -.027, -.036]) {
     box(lid, .333, y, -.002, .003, .003, .439, '#cbb78f', .001);
     box(lid, .176, y, .229, .291, .003, .003, '#cbb78f', .001);
@@ -273,7 +271,7 @@ function recipeBook(parent, color) {
   ribbon.lineTo(.149, -.338);
   ribbon.quadraticCurveTo(.138, -.273, .111, -.217);
   ribbon.closePath();
-  const bookmark = new THREE.Mesh(new THREE.ShapeGeometry(ribbon), material('#ba813b'));
+  const bookmark = new THREE.Mesh(new THREE.ShapeGeometry(ribbon), material(color));
   bookmark.rotation.x = -Math.PI / 2;
   bookmark.position.y = .017;
   bookmark.receiveShadow = true;
