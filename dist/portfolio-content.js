@@ -41,10 +41,6 @@ const DEFAULT_PORTFOLIO = {
       "title": "Chicago 'L'",
       "subtitle": "Public transportation",
       "description": "I'm a big fan of public transit, particularly rail systems. One of my favorite things about living near Chicago is getting to explore the city by train.",
-      "link": {
-        "title": "Try the transit prototype",
-        "href": "/transit/"
-      }
     },
     engineering: {
       title: 'Engineering & making',
