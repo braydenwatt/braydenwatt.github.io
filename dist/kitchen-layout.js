@@ -300,7 +300,57 @@ export function starterLayout() {
   const tiles = BASELINE_ROWS.flatMap(([z, left, row]) =>
     Array.from(row, (finish, column) => ({ x: left + column, z, finish: finishes[finish] })),
   );
-  return addPortfolioAssociations(stockKitchen({ tiles, blocks: structuredClone(BASELINE_BLOCKS) }));
+  const layout = addPortfolioAssociations(stockKitchen({ tiles, blocks: structuredClone(BASELINE_BLOCKS) }));
+  const fridge = layout.blocks.find(block => block.id === 'fridge');
+  fridge.decorations = [
+    {
+      "id": "northwestern",
+      "type": "northwestern",
+      "x": -0.214,
+      "y": 2.05,
+      "angle": 7,
+      "scale": 1,
+      "action": "northwestern"
+    },
+    {
+      "id": "peach",
+      "type": "peach",
+      "x": 0.234,
+      "y": 2.01,
+      "angle": -10,
+      "scale": 1,
+      "action": "atlanta"
+    },
+    {
+      "id": "train",
+      "type": "train",
+      "x": 0.108,
+      "y": 1.63,
+      "angle": 5,
+      "scale": 1,
+      "action": "chicago"
+    },
+    {
+      "id": "polaroid",
+      "type": "polaroid",
+      "x": -0.28,
+      "y": 1.55,
+      "angle": -7,
+      "scale": 1,
+      "action": "",
+      "image": "/assets/portfolio/fridge-polaroid.jpg"
+    },
+    {
+      "id": "resume",
+      "type": "resume",
+      "x": -0.143,
+      "y": 1.025,
+      "angle": 8,
+      "scale": 1,
+      "action": "resume"
+    }
+  ];
+  return layout;
 }
 
 function load(key) {

@@ -24,10 +24,13 @@ const DEFAULT_PORTFOLIO = {
   experiences: EXPERIENCES,
   profiles: {
     northwestern: {
-      title: 'Northwestern University',
-      subtitle: 'McCormick School of Engineering · Class of 2030',
-      description: 'I study engineering at Northwestern. My interests on campus include robotics, Formula Racing, and cooking.',
-      link: { title: 'Student organizations', href: '/experience/student-organizations/' },
+      "title": "Northwestern University",
+      "subtitle": "McCormick School of Engineering · Class of 2030",
+      "description": "I study engineering at Northwestern. My interests on campus include biking, prototyping, and cooking.",
+      "link": {
+        "title": "Student organizations",
+        "href": "/experience/student-organizations/"
+      }
     },
     atlanta: {
       title: 'Atlanta, Georgia',
@@ -35,10 +38,13 @@ const DEFAULT_PORTFOLIO = {
       description: 'I’m from Atlanta and graduated from The Westminster Schools in 2026.',
     },
     chicago: {
-      title: 'Chicago by train',
-      subtitle: 'Public transportation',
-      description: 'I’m interested in public transportation and how a network connects a city. I explored that interest in a portfolio prototype with a departure board and an interactive rail map.',
-      link: { title: 'Try the transit prototype', href: '/transit/' },
+      "title": "Chicago 'L'",
+      "subtitle": "Public transportation",
+      "description": "I'm a big fan of public transit, particularly rail systems. One of my favorite things about living near Chicago is getting to explore the city by train.",
+      "link": {
+        "title": "Try the transit prototype",
+        "href": "/transit/"
+      }
     },
     engineering: {
       title: 'Engineering & making',

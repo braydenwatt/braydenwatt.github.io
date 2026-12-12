@@ -2,45 +2,36 @@ const image = (file, alt, caption) => ({ src: '/assets/portfolio/' + file, alt, 
 
 export const PROJECTS = {
   micromouse: {
-    title: 'Micromouse',
-    summary: 'A palm-sized robot designed to navigate a competition maze, with a custom PCB and closed-loop motion control.',
-    dates: { start: '2026-07', ongoing: true },
-    categories: ['Hardware', 'Robotics'],
-    technologies: ['STM32', 'EasyEDA', 'Onshape', 'C++'],
-    cover: image('micromouse.jpg', 'Assembled Micromouse robot with its wheels, battery, and custom PCB', 'The assembled robot with its 2S LiPo and both drive wheels installed.'),
-    gallery: [
-      image('micromouse-sensors.jpg', 'Micromouse PCB, time-of-flight sensors, and motor wiring on the bench', 'The custom PCB and the four time-of-flight sensors on the bench.'),
-      image('micromouse-motors.jpg', 'The two drive motors mounted to the Micromouse PCB', 'Encoder-equipped motors in brackets bolted to the PCB.'),
-      image('micromouse-maze.jpg', 'Onshape model of a four-by-four maze with removable walls', 'The modular 4 × 4 practice maze, drawn at competition scale.'),
-    ],
-    sections: [
-      {
-        title: 'Build a robot that can turn reliably',
-        paragraphs: [
-          'A Micromouse competition maze has 16 × 16 cells. I started with a smaller problem: getting the robot to move straight and make repeatable right-angle turns. Precise movement gives the maze solver a reliable way to execute its decisions.',
-          'I designed a custom PCB around an STM32G491 with four VL53L1X time-of-flight sensors, an MPU-6500 IMU, and two encoder-equipped motors driven by a DRV8833C. I chose the leaded motor driver package so I could assemble it by hand.',
-        ],
-        media: [0, 1],
-      },
-      {
-        title: 'Measure the turn after the robot stops',
-        paragraphs: [
-          'The firmware uses quadrature encoder counts to synchronize the motors. For turns, it calibrates gyro bias before a run and integrates the Z-axis angular rate. The V2.5 controller combines angular-rate PI control, feedforward, predictive braking, and a PWM slew limit.',
-          'The build log records a 90° turn in about 400 ms with about 0.5° measured error. Two autonomous square runs finished 0.5° and 1.5° off their starting headings. Those tests measure heading repeatability. Maze navigation is still in development.',
-        ],
-      },
-      {
-        title: 'Give the next test a repeatable setup',
-        paragraphs: [
-          'I designed a 4 × 4 practice maze in Onshape with interchangeable walls and posts on a 180 mm grid. The next steps are to fit-test the maze, calibrate the wall sensors, and move from motion tests to wall centering and maze mapping.',
-        ],
-        media: [2],
-      },
-    ],
-    links: {
-      repository: 'https://github.com/braydenwatt/micromouse',
-      external: [{ title: 'Build log', href: 'https://github.com/braydenwatt/micromouse/blob/main/docs/build-log.md' }],
+    "title": "Micromouse",
+    "summary": "A palm-sized robot designed to navigate a competition maze, with a custom PCB and closed-loop motion control.",
+    "dates": {
+      "start": "2026-07",
+      "ongoing": true
     },
+    "categories": [
+      "Hardware",
+      "Robotics"
+    ],
+    "technologies": [
+      "STM32",
+      "EasyEDA",
+      "Onshape",
+      "C++"
+    ],
+    "cover": {
+      "src": "/assets/portfolio/micromouse.jpg",
+      "alt": "Assembled Micromouse robot with its wheels, battery, and custom PCB",
+      "caption": ""
+    },
+    "links": {
+      "repository": "https://github.com/braydenwatt/micromouse",
+      "external": [
+        {
+          "title": "Build log",
+          "href": "https://github.com/braydenwatt/micromouse/blob/main/docs/build-log.md"
+        }
+      ]
+    }
   },
   arbolito: {
     title: 'Arbolito',
@@ -62,13 +53,28 @@ export const PROJECTS = {
     ],
   },
   'repurposed-macbook': {
-    title: 'MacBook server',
-    summary: 'A custom split enclosure for a MacBook Pro A1990 home server conversion.',
-    dates: { start: '2026-12', ongoing: true },
-    categories: ['Hardware', 'CAD'],
-    technologies: ['CAD', '3D printing'],
-    cover: image('a1990-enclosure.jpg', 'CAD rendering of the split enclosure for the MacBook logic board', 'CAD view of the split enclosure with vents in both lid halves.'),
-    links: { repository: 'https://github.com/braydenwatt/a1990-enclosure' },
+    "title": "MacBook server",
+    "summary": "A custom split enclosure for a MacBook Pro A1990 home server conversion.",
+    "dates": {
+      "start": "2026-12",
+      "ongoing": true
+    },
+    "categories": [
+      "Hardware",
+      "CAD"
+    ],
+    "technologies": [
+      "Onshape",
+      "3D printing"
+    ],
+    "cover": {
+      "src": "/assets/portfolio/a1990-enclosure.jpg",
+      "alt": "CAD rendering of the split enclosure for the MacBook logic board",
+      "caption": ""
+    },
+    "links": {
+      "repository": "https://github.com/braydenwatt/a1990-enclosure"
+    }
   },
   amazeing: {
     title: 'aMAZEing',
@@ -85,16 +91,43 @@ export const PROJECTS = {
     links: { repository: 'https://github.com/braydenwatt/rise', demo: { title: 'Visit the website', href: 'https://risestem.org/home' } },
   },
   nuso: {
-    title: 'NUSO website', categories: ['Web development'],
-    summary: 'The website for Northwestern University Science Olympiad gives teams one place to find invitational dates, event information, and campus maps. It also features past tournaments and ways to volunteer.',
-    cover: image('nuso-website.jpg', 'Northwestern University Science Olympiad homepage'),
-    links: { demo: { title: 'Visit the NUSO website', href: 'https://nuscioly.com/' } },
+    "title": "NUSO website",
+    "categories": [
+      "Web development"
+    ],
+    "summary": "I was tasked with redesigning the Northwestern Science Olympiad website, modernizing its visual identity, incorporating interactive elements, and improving how the organization communicates its mission.",
+    "cover": {
+      "src": "/assets/portfolio/nuso-website.jpg",
+      "alt": "Northwestern University Science Olympiad homepage"
+    },
+    "links": {
+      "demo": {
+        "title": "Visit the NUSO website",
+        "href": "https://nuscioly.com/"
+      }
+    },
+    "technologies": []
   },
   'kitchen-portfolio': {
-    title: 'Kitchen portfolio and editor', categories: ['Web development'],
-    summary: 'An interactive 3D kitchen that doubles as my portfolio. I built a local editor that uses the same renderer as the published site, so I can place equipment in the live scene and preview changes to projects, tickets, and profile cards at desktop and phone sizes.',
-    cover: image('kitchen-editor.jpg', 'The Kitchen editor with the rendered 3D kitchen beside its layout controls'),
-    links: { external: [{ title: 'Try the public kitchen builder', href: '/build/' }] },
+    "title": "Kitchen portfolio and editor",
+    "categories": [
+      "Web development"
+    ],
+    "summary": "An interactive 3D kitchen that doubles as my portfolio. I had so much fun laying out the kitchen, I decided to release the kitchen editor by itself!",
+    "cover": {
+      "src": "/assets/portfolio/kitchen-editor-saved.webp",
+      "alt": "The Kitchen editor with the rendered 3D kitchen beside its layout controls",
+      "caption": ""
+    },
+    "links": {
+      "external": [
+        {
+          "title": "Build your own kitchen",
+          "href": "/build/"
+        }
+      ]
+    },
+    "technologies": []
   },
   'web-development': {
     title: 'Web development',
@@ -118,25 +151,32 @@ export const PROJECTS = {
     collection: ['project-lattice', 'statlas', 'minecraft-mods'],
   },
   rad: {
-    title: 'RAD! Random Art Dispenser', categories: ['Design and engineering'],
-    summary: 'Our Northwestern Design Thinking and Communication team built a tabletop activity for grades 2–4. Children spin to choose art supplies, print a drawing prompt, and use both to make up a story of their own.',
-    dates: { end: '2026-12' },
-    technologies: ['SolidWorks', '3D printing', 'ESP32', 'Thermal printer'],
-    cover: image('rad-prototype.jpg', 'Random Art Dispenser prototype with a colorful ring of art supplies, a central crank, and a front-mounted thermal printer'),
-    sections: [
-      {
-        title: 'Choose supplies and print a prompt',
-        paragraphs: [
-          'Turning the crank sends two balls around the covered tray. Each ball points to a group of supplies, and the student picks one of the two groups. A push button triggers the ESP32-controlled thermal printer, which draws from 100 built-in prompts. Teachers can customize the prompts through a webpage on the dispenser’s local Wi-Fi network.',
-        ],
-      },
-      {
-        title: 'Refine the design after classroom testing',
-        paragraphs: [
-          'Students made 14 drawings during a classroom trial with an early mockup. Their requests for more colors led us to broaden the supply choices. We also added a transparent cover after vigorous spins occasionally sent balls out of the tray.',
-        ],
-      },
+    "title": "RAD!",
+    "categories": [
+      "Design and engineering"
     ],
+    "summary": "Our Northwestern DTC team designed a tabletop activity for grades 2–4 with the goal to bring the spark back into students. Children spin to choose art supplies, print a drawing prompt, and use both to make up a story of their own.",
+    "dates": {
+      "start": "2026-09",
+      "end": "2026-12",
+      "ongoing": false
+    },
+    "technologies": [
+      "SolidWorks",
+      "3D printing",
+      "ESP32"
+    ],
+    "cover": {
+      "src": "/assets/portfolio/rad-prototype.jpg",
+      "alt": "Random Art Dispenser prototype with a colorful ring of art supplies, a central crank, and a front-mounted thermal printer"
+    },
+    "links": {
+      "demo": {
+        "href": "https://docs.google.com/document/d/1yrqklHsZowNlvVKQ7YZ7fhwJLrodBD_wUUZeSI2Cook/edit?usp=sharing",
+        "title": "Final Report"
+      },
+      "external": []
+    }
   },
   ecoquest: {
     title: 'EcoQuest',
@@ -153,18 +193,41 @@ export const PROJECTS = {
   nfr: { title: 'NFR', categories: ['Hardware'] },
   novelis: { title: 'Novelis', categories: ['Hardware'] },
   statlas: {
-    title: 'Statlas', categories: ['Minecraft development'],
-    summary: 'Turns a Minecraft server’s vanilla world statistics into a shareable season recap with leaderboards, awards, and animated stories for each player. The generator processes the world files in your browser and exports a standalone site.',
-    links: {
-      repository: 'https://github.com/statlas-mc/statlas',
-      demo: { title: 'Try the Statlas generator', href: 'https://statlas-mc.github.io/statlas/' },
-      external: [{ title: 'See the Max SMP recap', href: 'https://statlas-mc.github.io/max-smp/' }],
+    "title": "Statlas",
+    "categories": [
+      "Minecraft development"
+    ],
+    "summary": "Turns a Minecraft server’s vanilla world statistics into a shareable season recap with leaderboards, awards, and animated stories for each player. The generator processes the world files in your browser and exports a standalone site.",
+    "links": {
+      "repository": "https://github.com/statlas-mc/statlas",
+      "demo": {
+        "href": "https://statlas-mc.github.io/statlas/",
+        "title": "Try the Statlas generator"
+      },
+      "external": [
+        {
+          "title": "See an example",
+          "href": "https://statlas-mc.github.io/max-smp/"
+        }
+      ]
     },
+    "technologies": []
   },
   optics: { title: 'Optics', categories: ['Side projects'] },
   'minecraft-mods': {
-    title: 'Mods and datapacks', categories: ['Minecraft development'], technologies: ['Minecraft'],
-    links: { external: [{ title: 'aMAZEing datapack', href: 'https://github.com/braydenwatt/aMAZEing' }] },
+    "title": "Mods and datapacks",
+    "categories": [
+      "Minecraft development"
+    ],
+    "technologies": [],
+    "links": {
+      "external": [
+        {
+          "title": "aMAZEing datapack",
+          "href": "https://github.com/braydenwatt/aMAZEing"
+        }
+      ]
+    }
   },
   'custom-computer-hardware': {
     title: 'Custom computer hardware',
@@ -198,15 +261,27 @@ export const EXPERIENCES = {
     ],
   },
   'rise-stem': {
-    organization: 'RISE STEM',
-    kind: 'Community & Leadership',
-    dates: { start: '2023-10', ongoing: true },
-    description: 'Worked with a student-led organization that provides STEM education to underserved youth in partnership with Agape Community Center and LaAmistad.',
-    contributions: [
-      'Built and maintained the organization’s website.',
-      'Managed grant funding and purchased supplies for projects.',
+    "organization": "RISE STEM",
+    "kind": "Community & Leadership",
+    "dates": {
+      "start": "2023-10",
+      "ongoing": true
+    },
+    "description": "Student-led organization that provides STEM education to underserved youth in partnership with Atlanta schools and organizations. Currently working to expand programming to the Evanston area.",
+    "contributions": [
+      "Built and maintained the organization’s website.",
+      "Organized and taught lessons for summer camps, lessons, and workshops.",
+      "Managed grant funding and purchased supplies for projects."
     ],
-    links: { external: [{ title: 'RISE STEM website', href: 'https://risestem.org/home' }] },
+    "links": {
+      "external": [
+        {
+          "title": "RISE STEM website",
+          "href": "https://risestem.org/home"
+        }
+      ]
+    },
+    "role": "Co-Founder"
   },
   'science-olympiad': {
     organization: 'Science Olympiad',
@@ -217,22 +292,69 @@ export const EXPERIENCES = {
     contributions: ['Taught build practices and led team-building exercises.'],
   },
   'formula-racing': {
-    organization: 'Northwestern Formula Racing',
-    kind: 'Student organization',
-    description: 'A student team that designs and builds a race car for the Formula SAE competition.',
-    links: { external: [{ title: 'Northwestern Formula Racing', href: 'https://design.northwestern.edu/about/student-groups.html' }] },
+    "organization": "Northwestern Formula Racing",
+    "kind": "Student organization",
+    "description": "A student team that designs and builds a race car for the Formula SAE competition.",
+    "links": {
+      "external": [
+        {
+          "href": "https://www.northwesternformularacing.com/",
+          "title": "Northwestern Formula Racing"
+        }
+      ]
+    },
+    "role": "Low Voltage Subteam",
+    "dates": {
+      "start": "2026-09",
+      "end": "",
+      "ongoing": false
+    },
+    "contributions": [
+      "Wire Harness",
+      "Wire Harness Validation Board"
+    ]
   },
   nurc: {
-    organization: 'Northwestern University Robotics Club (NURC)',
-    kind: 'Student organization',
-    description: 'An interdisciplinary club where undergraduates work together on robotics research and design projects.',
-    links: { external: [{ title: 'Northwestern Robotics Club', href: 'https://planitpurple.northwestern.edu/calendar/3894' }] },
+    "organization": "Northwestern University Robotics Club (NURC)",
+    "kind": "Student organization",
+    "description": "An interdisciplinary club where undergraduates work together on robotics research and design projects.",
+    "links": {
+      "external": [
+        {
+          "href": "https://sites.google.com/u.northwestern.edu/nurc/?pli=1&authuser=0",
+          "title": "Northwestern Robotics Club"
+        }
+      ]
+    },
+    "role": "Maker's Division",
+    "dates": {
+      "start": "2026-09",
+      "end": "",
+      "ongoing": true
+    },
+    "contributions": []
   },
   cooked: {
-    organization: 'Cooked at Northwestern',
-    kind: 'Student organization',
-    description: 'A student organization focused on hands-on cooking and exploring food together.',
-    links: { external: [{ title: 'Cooked at Northwestern', href: 'https://catsoncampus.northwestern.edu/club_signup?group_type=25437&view=all' }] },
+    "organization": "Cooked at Northwestern",
+    "kind": "Student organization",
+    "description": "A student organization focused on hands-on cooking and exploring food together.",
+    "links": {
+      "external": [
+        {
+          "href": "https://www.instagram.com/cookedatnorthwestern/",
+          "title": "Cooked at Northwestern"
+        }
+      ]
+    },
+    "role": "Chef Team Exec",
+    "dates": {
+      "start": "2026-09",
+      "end": "",
+      "ongoing": true
+    },
+    "contributions": [
+      "Plan and teach cooking lessons for Northwestern students to make cooking more approachable, share new skills, and bring people together over food."
+    ]
   },
 };
 
