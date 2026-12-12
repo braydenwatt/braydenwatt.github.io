@@ -1,5 +1,5 @@
 import { addFridgeDecorations, addTicketRail } from './kitchen-decor.js';
-import { cookbookCoverColor, DEFAULT_COOKBOOK_COLOR, portfolioContent } from './portfolio-content.js';
+import { cookbookCoverColor, portfolioContent } from './portfolio-content.js';
 import * as THREE from './vendor/three/three.module.min.js';
 import {
   box, cylinder, flatTop, group, material, oval, palette as p, pizzaOven,
@@ -242,7 +242,7 @@ function bookPageRules(parent, x, face, side) {
 }
 
 function recipeBook(parent, color) {
-  const original = color === DEFAULT_COOKBOOK_COLOR;
+  const original = color === '#843b33';
   const tint = factor => '#' + new THREE.Color(color).multiplyScalar(factor).getHexString();
   box(parent, 0, .011, 0, .377, .022, .506, original ? '#743b32' : tint(.77), .011);
   const pages = group(parent, 0, 0, 0);

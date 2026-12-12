@@ -1,6 +1,6 @@
 import { EXPERIENCES, PROJECT_MENU, PROJECTS } from './projects.js';
 
-export const DEFAULT_COOKBOOK_COLOR = '#843b33';
+export const DEFAULT_COOKBOOK_COLOR = '#263f60';
 
 export function cookbookCoverColor(value) {
   return typeof value === 'string' && /^#[a-f\d]{6}$/i.test(value)
