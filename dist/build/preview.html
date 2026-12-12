@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen Studio Preview</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/kitchen-appearance.css">
+<style>
+body { min-height: 100dvh; margin: 0; }
+.workstation { width:100%; height:100dvh; }
+.workstation canvas { mask-image:none; }
+#preview-back { position:absolute; top:10px; left:10px; z-index:8; background:#282929; color:#fff2d9; border:1px solid #6f634f; padding:5px 10px; }
+</style>
+<script type="module" src="preview.js"></script></head>
+<body class="kitchen-appearance">
+<div class="workstation"><canvas aria-label="Interactive kitchen"></canvas></div>
+<input id="motion" type="checkbox" hidden>
+<button id="preview-back" type="button">Back to editing</button>
+</body></html>

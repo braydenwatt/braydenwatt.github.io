@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
+
+:root {
+  color-scheme: light;
+  --ink: #3b3a2f;
+  --rust: #8c4739;
+  --cream: #fbf3e3;
+  --serif: Fraunces, Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  color: var(--ink);
+  position: relative;
+  font: 1rem/1.5 var(--sans);
+}
+button { color: inherit; font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid #795641; outline-offset: 5px; }
+.kitchen { min-height: 100dvh; display: grid; justify-items: center; overflow-x: clip; }
+.scene {
+  position: relative;
+  width: min(100%, 90rem);
+  block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  padding: .8rem .5rem max(.8rem, env(safe-area-inset-bottom));
+}
+.kitchen-sign { flex: none; text-align: center; z-index: 1; }
+.signature {
+  margin: 0 0 .28rem;
+  color: var(--appearance-signature, var(--rust));
+  font: 700 .81rem/1.35 var(--sans);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.05em; margin: 0; line-height: 1.02; }
+h1 { font-size: clamp(2.6rem, 5.2vw, 4.85rem); }
+.kitchen-sign h1 { color: var(--appearance-heading, var(--ink)); }
+.kitchen-intro { margin: .48rem 0 .08rem; color: var(--appearance-secondary, #715e4d); font-size: clamp(.83rem, 1.2vw, .97rem); }
+.workstation { position: relative; width: min(100%, 84rem); height: clamp(17rem, 79svh, 59rem); min-height: 8rem; }
+.workstation canvas { display: block; width: 100%; height: 100%; mask-image: linear-gradient(#000 92%, transparent); }
+.kitchen-tools {
+  position: relative;
+  z-index: 4;
+}
+.tour-invite:not([hidden]) + .kitchen-tools::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: .19rem;
+  height: .19rem;
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+  background: var(--appearance-secondary, #715e4d);
+  opacity: .82;
+  pointer-events: none;
+}
+.kitchen-tools summary, .tour-invite {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .42rem;
+  min-height: 2.2rem;
+  padding: .35rem .7rem;
+  list-style: none;
+  border: 0;
+  background: none;
+  color: var(--appearance-secondary, #715e4d);
+  font-size: .9rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+.kitchen-tools summary::before, .tour-invite::before {
+  content: "";
+  position: absolute;
+  inset: -.28rem 0;
+}
+.kitchen-tools summary::-webkit-details-marker { display: none; }
+.kitchen-tools summary::after {
+  content: "";
+  width: .38rem;
+  height: .38rem;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform: translateY(.1rem) rotate(-45deg);
+}
+.kitchen-tools[open] summary::after { transform: translateY(-.1rem) rotate(135deg); }
+.kitchen-tools summary:hover, .tour-invite:hover { text-decoration: underline; text-underline-offset: .24em; }
+.kitchen-tools summary:focus-visible, .tour-invite:focus-visible { outline: 2px solid var(--appearance-heading, #795641); outline-offset: 3px; }
+.kitchen-tool-panel {
+  position: absolute;
+  bottom: calc(100% + .42rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11.2rem;
+  display: grid;
+  padding: .35rem .8rem;
+  border: 1px solid #d6bda2;
+  border-top: 2px solid #a56551;
+  background: #fff2dc;
+  box-shadow: 0 .28rem .75rem #502b3028;
+}
+.kitchen-tool-panel a, .kitchen-tool-panel label {
+  padding: .32rem .19rem;
+  border-bottom: 1px solid #e9d6b9;
+  color: #57483a;
+  font-size: .81rem;
+  line-height: 1.4;
+}
+.kitchen-tool-panel a { text-decoration: none; font: 500 .93rem/1.25 var(--serif); }
+.contact-links { display: grid; }
+.contact-links a { display: flex; align-items: center; gap: .55rem; }
+.contact-links a:last-child { border-bottom-color: #c9b194; margin-bottom: .15rem; padding-bottom: .54rem; }
+.contact-links svg { width: 1.03rem; height: 1.03rem; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.kitchen-tool-panel a:hover { color: var(--rust); text-decoration: underline; text-underline-offset: .2em; }
+.kitchen-tool-panel label:last-child { border-bottom: 0; }
+.kitchen-tools:not([open]) .kitchen-tool-panel { display: none; }
+.motion-toggle { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; cursor: pointer; color: #57483a; }
+.motion-toggle input { accent-color: #795641; margin: 0; }
+
+.fallback canvas { display: none; }
+.scene-fallback { text-align: center; color: var(--appearance-secondary, var(--ink)); }
+.scene-fallback p { font-size: .9rem; margin: .6rem 0 0; }
+@media (max-width: 600px) {
+  .scene { padding-inline: .2rem; }
+  .workstation { height: clamp(15rem, 68vw, 26rem); }
+}
+@media (max-height: 660px) {
+  .scene { padding-top: .48rem; padding-bottom: max(.48rem, env(safe-area-inset-bottom)); }
+  .kitchen-sign h1 { font-size: clamp(2.05rem, min(7svh, 9vw), 4rem); }
+  .kitchen-intro { margin: .28rem 0 0; }
+}
+:root[data-reduce-motion="true"] .object-tooltip { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduce-motion="false"]) .object-tooltip { transition: none; }
+}
+
+.scene-object {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: .45rem;
+  padding: 0;
+  background: transparent;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  pointer-events: none;
+}
+.scene-object::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--object-target, none);
+  pointer-events: auto;
+}
+.scene-object.scene-portfolio { cursor: pointer; }
+.scene-object:hover, .scene-object:focus-visible { z-index: 3; }
+.scene-object.scene-door-control { z-index: 4; }
+.scene-object.scene-door-control:is(:hover, :focus-visible) { z-index: 5; }
+.scene-object:focus-visible { outline: none; }
+.object-tooltip {
+  position: absolute;
+  bottom: 95%;
+  left: 50%;
+  transform: translateX(calc(-50% + var(--tooltip-shift, 0px)));
+  border-radius: .35rem;
+  border: 1px solid #b09778;
+  padding: .19rem .52rem;
+  background: var(--cream);
+  box-shadow: 0 2px 8px #44322224;
+  font-size: .81rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .16s ease;
+}
+.scene-object:focus-visible .object-tooltip { opacity: 1; }
+@media (hover: hover) {
+  .scene-object:hover .object-tooltip { opacity: 1; }
+}
+@media (forced-colors: active) {
+  .scene-object:focus-visible { outline: 2px solid Highlight; }
+}

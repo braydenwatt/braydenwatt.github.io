@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+
+# Local authoring and development tools
+/local/
+/scripts/serve-local.py

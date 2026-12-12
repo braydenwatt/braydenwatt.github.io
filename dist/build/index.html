@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitchen Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/kitchen-appearance.css">
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="main.js?v=kitchen-studio"></script>
+</head>
+<body class="public-builder">
+  <header class="studio-toolbar">
+    <a href="/" class="studio-brand" title="Back to The Kitchen">Kitchen Studio</a>
+    <div class="studio-document">
+      <select id="saved-layouts" aria-label="Saved kitchens"></select>
+      <button type="button" id="new-layout" title="New kitchen">＋</button>
+      <details class="document-actions">
+        <summary title="Layout actions" aria-label="Layout actions">⋯</summary>
+        <div>
+          <button type="button" id="rename-layout">Rename</button>
+          <button type="button" id="duplicate-layout">Duplicate</button>
+          <button type="button" id="delete-layout">Delete</button>
+        </div>
+      </details>
+    </div>
+    <div class="studio-history">
+      <button type="button" id="undo" aria-label="Undo" title="Undo">↶</button>
+      <button type="button" id="redo" aria-label="Redo" title="Redo">↷</button>
+    </div>
+    <div class="studio-output">
+      <button type="button" id="preview-mode" aria-pressed="false">Preview</button>
+      <button type="button" id="export" disabled>Export PNG</button>
+    </div>
+    <div class="studio-panels" role="group" aria-label="Editor panels">
+      <button type="button" id="toggle-library" aria-controls="asset-panel" aria-expanded="true" title="Toggle library" aria-label="Toggle library"><svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="1"/><path d="M7 4v12"/></svg></button>
+      <button type="button" id="toggle-inspector" aria-controls="properties-panel" aria-expanded="true" title="Toggle properties" aria-label="Toggle properties"><svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="1"/><path d="M13 4v12"/></svg></button>
+    </div>
+  </header>
+
+  <main class="editor" data-activity="build">
+    <nav class="studio-rail" aria-label="Editing mode">
+      <button type="button" data-activity="build" aria-pressed="true" title="Build"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm-8 4.5 8 4.5 8-4.5M12 12v9"/></svg><span>Build</span></button>
+      <button type="button" data-activity="cook" aria-pressed="false" title="Cook"><svg viewBox="0 0 24 24"><path d="M4 12h13a6.5 6.5 0 0 1-13 0Zm13 1 4-3M7 8c2-1 0-2 1-4m4 4c2-1 0-2 1-4"/></svg><span>Cook</span></button>
+      <button type="button" data-activity="floor" aria-pressed="false" title="Floor"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h16"/></svg><span>Floor</span></button>
+      <button type="button" data-activity="style" aria-pressed="false" title="Style"><svg viewBox="0 0 24 24"><path d="M12 3C9 8 5 11 5 15a7 7 0 0 0 14 0c0-4-4-7-7-12Z"/><path d="M9 16c.4 1.4 1.5 2 3 2"/></svg><span>Style</span></button>
+      <button type="button" id="rail-preview" aria-pressed="false" title="Preview"><svg viewBox="0 0 24 24"><path d="M3 12s3.3-6 9-6 9 6 9 6-3.3 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.2"/></svg><span>Preview</span></button>
+    </nav>
+    <aside id="asset-panel" class="library" aria-labelledby="library-title">
+      <h2 id="library-title">Assets</h2>
+      <label id="asset-search-label"><span class="visually-hidden">Search assets</span><input id="asset-search" type="search" placeholder="Search assets"></label>
+      <div id="context-tools"></div>
+      <div id="block-library"></div>
+      <p id="empty-assets" hidden>No matching assets.</p>
+      <button type="button" id="reset" hidden>Restore starter layout</button>
+    </aside>
+
+    <div class="panel-grip" id="library-grip" role="separator" tabindex="0" aria-label="Resize library" aria-orientation="vertical"></div>
+    <section class="workspace" aria-label="Layout workspace">
+      <div class="workspace-bar">
+        <div class="mode-picker" role="group" aria-label="Workspace view">
+          <button type="button" id="scene-mode" aria-pressed="true">3D</button>
+          <button type="button" id="floor-mode" aria-pressed="false">2D</button>
+        </div>
+        <div class="view-actions" id="scene-tools">
+          <label class="snap-toggle"><input type="checkbox" id="snap-grid" checked> Snap to floor grid</label>
+          <label class="spacing-picker">Grid size
+            <select id="grid-spacing">
+              <option value=".25">¼ tile</option>
+              <option value=".5" selected>½ tile</option>
+              <option value="1">1 tile</option>
+              <option value="2">2 tiles</option>
+            </select>
+          </label>
+          <div class="camera-tools" role="group" aria-label="Camera">
+            <button type="button" id="orbit-left" aria-label="Rotate camera left">↶</button>
+            <button type="button" id="orbit-right" aria-label="Rotate camera right">↷</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="fit">Fit</button>
+          </div>
+        </div>
+      </div>
+      <div id="scene-wrap" class="scene-wrap">
+        <canvas tabindex="0" id="scene-canvas" aria-label="3D kitchen layout"></canvas>
+        <div id="object-tools" hidden aria-label="Selected object tools">
+          <button id="move-selection" type="button" title="Move (G)">Move</button>
+          <button id="rotate-selection" type="button" title="Rotate (R)">Rotate</button>
+        </div>
+        <p id="webgl-message" class="webgl-message" hidden>The 3D viewport couldn't start. You can still edit the floor plan and use the position fields to arrange blocks.</p>
+
+      </div>
+
+      <section id="floor-workspace" class="floor-workspace" aria-label="Floor plan editor" hidden>
+        <div class="floor-toolbar">
+          <div class="mode-picker" role="group" aria-label="Floor tool">
+            <button id="paint" type="button" aria-pressed="true">Paint</button>
+            <button id="erase" type="button" aria-pressed="false">Erase</button>
+          </div>
+          <div id="floor-finishes" class="floor-finishes" role="group" aria-label="Tile finish"></div>
+        </div>
+        <div class="floor-plan-scroll">
+          <div class="floor-plan">
+            <span class="orientation">Back of kitchen</span>
+            <div class="floor-grid" id="floor-grid" aria-label="Floor tiles"></div>
+            <span class="orientation">Toward camera</span>
+          </div>
+        </div>
+        <p class="floor-tip">Click or drag across tiles to change the platform. The gray outlines show equipment footprints.</p>
+      </section>
+
+      <iframe id="studio-preview" title="Interactive kitchen preview" hidden></iframe>
+    </section>
+
+    <div class="panel-grip" id="inspector-grip" role="separator" tabindex="0" aria-label="Resize properties" aria-orientation="vertical"></div>
+    <aside id="properties-panel" class="inspector" aria-labelledby="inspector-title">
+      <h2 id="inspector-title">Properties</h2>
+      <div class="inspector-body" id="inspector"></div>
+    </aside>
+  </main>
+  <footer class="studio-status">
+    <span id="status" role="status"></span><span id="tool-hint"></span>
+    <span id="tile-count"></span>
+    <button type="button" id="studio-help">Shortcuts</button>
+  </footer>
+  <dialog class="studio-dialog" id="shortcuts-dialog">
+    <form method="dialog">
+      <h2>Keyboard shortcuts</h2>
+      <dl><dt>G</dt><dd>Move selection</dd><dt>R</dt><dd>Rotate selection</dd><dt>Shift+D</dt><dd>Duplicate selection</dd><dt>Delete</dt><dd>Delete selection</dd><dt>Esc</dt><dd>Cancel placement or exit Preview</dd><dt>Ctrl/⌘+Z</dt><dd>Undo</dd><dt>Ctrl/⌘+Shift+Z</dt><dd>Redo</dd><dt>Right drag</dt><dd>Orbit</dd><dt>Middle drag</dt><dd>Pan</dd><dt>Scroll</dt><dd>Zoom</dd></dl>
+      <button>Done</button>
+    </form>
+  </dialog>
+  <dialog class="studio-dialog" id="new-dialog">
+    <form method="dialog">
+      <h2>New kitchen</h2>
+      <label>Name <input name="name" required maxlength="72"></label>
+      <label>Start from <select name="template"><option value="empty">Empty platform</option><option value="compact">Compact chef’s workstation</option><option value="professional">Professional L-shaped kitchen</option></select></label>
+      <div class="dialog-actions"><button value="cancel" formnovalidate>Cancel</button><button value="create" class="primary">Create</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
