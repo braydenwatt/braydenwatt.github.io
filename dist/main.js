@@ -35,6 +35,7 @@ let revision = 0;
 let resumeLoad;
 let projectId;
 let kitchen;
+let pendingEntrance;
 let previewEditing = false;
 let previewSelection;
 function setPreviewSceneMode({ editing, selected }) {
@@ -291,6 +292,10 @@ if (preview) {
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== parent) return;
     if (event.data?.type === 'kitchen-editor-preview') showEditorPreview(event.data);
+    else if (event.data?.type === 'kitchen-editor-entrance') {
+      if (kitchen) kitchen.replayEntrance(event.data.settings);
+      else pendingEntrance = event.data.settings;
+    }
     else if (event.data?.type === 'kitchen-editor-scene-mode') setPreviewSceneMode(event.data);
   });
   function sendSceneHit(event) {
@@ -328,7 +333,10 @@ if (preview) {
 
 import('./diorama.js?v=cookbook-color')
   .then(({ mountKitchen }) => {
-    kitchen = mountKitchen(stage, motionControl, { layout, content, resume, appearance });
+    kitchen = mountKitchen(stage, motionControl, {
+      layout, content, resume, appearance, entrance: !preview && !paper.open && location.pathname === '/',
+    });
+    if (pendingEntrance) kitchen.replayEntrance(pendingEntrance);
     if (previewEditing) kitchen.highlightBlock(previewSelection);
     kitchen.presentProject(projectId);
     kitchen.presentCookbook(paper.open && (paper.dataset.kind === 'cookbook' || history.state?.fromCookbook === true), opener);

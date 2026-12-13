@@ -435,7 +435,10 @@ function renderInspector() {
   $('#inspector-title').textContent = (mode === 'appearance' || activity === 'style') ? 'Scene style' : authoring ? 'Block settings' : 'Properties';
   if (mode === 'appearance' || activity === 'style') {
     const settings = kitchenAppearance(layout.appearance);
-    renderAppearanceSettings(inspector, settings, previewAppearance, commitAppearance, !authoring);
+    renderAppearanceSettings(inspector, settings, previewAppearance, commitAppearance, !authoring, next => {
+      if (authoring) authoring.replayEntrance(next);
+      else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) viewport?.playEntrance(next);
+    });
     previewAppearance(settings);
     return;
   }

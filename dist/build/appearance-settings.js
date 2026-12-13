@@ -1,6 +1,6 @@
-import { appearanceGroups, appearancePresets, kitchenAppearance } from '../kitchen-appearance.js';
+import { appearanceGroups, appearancePresets, entranceEasings, kitchenAppearance } from '../kitchen-appearance.js';
 
-export function renderAppearanceSettings(container, saved, preview, commit, studio = false) {
+export function renderAppearanceSettings(container, saved, preview, commit, studio = false, replayEntrance) {
   let settings = kitchenAppearance(saved);
   const controls = new Map();
   const preset = document.createElement('select');
@@ -14,7 +14,7 @@ export function renderAppearanceSettings(container, saved, preview, commit, stud
 
   function updatePreset() {
     const match = Object.entries(appearancePresets).find(([, entry]) =>
-      Object.keys(settings).every(key => entry.settings[key] === settings[key]));
+      Object.keys(entry.settings).every(key => entry.settings[key] === settings[key]));
     preset.value = match?.[0] ?? '';
   }
 
@@ -25,7 +25,7 @@ export function renderAppearanceSettings(container, saved, preview, commit, stud
   function choosePreset() {
     const entry = appearancePresets[preset.value];
     if (!entry) return;
-    settings = { ...entry.settings };
+    settings = { ...settings, ...entry.settings };
     for (const [key, { input, value, suffix }] of controls) {
       if (input.type === 'checkbox') input.checked = settings[key];
       else input.value = settings[key];
@@ -51,8 +51,10 @@ export function renderAppearanceSettings(container, saved, preview, commit, stud
     for (const [key, name, type, min, max, step, suffix] of fields) {
       const label = document.createElement('label');
       label.textContent = name;
-      const input = document.createElement('input');
-      input.type = type;
+      const input = document.createElement(type === 'select' ? 'select' : 'input');
+      if (type === 'select') {
+        for (const [id, [title]] of Object.entries(entranceEasings)) input.add(new Option(title, id));
+      } else input.type = type;
       input.name = key;
       let value;
       if (type === 'checkbox') input.checked = settings[key];
@@ -79,6 +81,17 @@ export function renderAppearanceSettings(container, saved, preview, commit, stud
       });
       input.addEventListener('change', () => commit(settings));
       group.append(label);
+    }
+    if (title === 'Entrance animation') {
+      const replay = document.createElement('button');
+      replay.type = 'button';
+      replay.textContent = 'Replay entrance';
+      const enabled = controls.get('entranceEnabled').input;
+      const updateReplay = () => { replay.disabled = !enabled.checked; };
+      enabled.addEventListener('input', updateReplay);
+      replay.addEventListener('click', () => replayEntrance(settings));
+      updateReplay();
+      group.append(replay);
     }
     container.append(group);
   }

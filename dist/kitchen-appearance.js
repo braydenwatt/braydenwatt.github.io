@@ -35,7 +35,41 @@ export const appearancePresets = {
   } },
 };
 
+const entranceDefaults = {
+  entranceEnabled: true,
+  entranceDuration: 500,
+  entranceScale: 0,
+  entranceRotation: 360,
+  entranceOvershoot: 2,
+  entranceEasing: 'quint',
+};
+
+export const entranceEasings = {
+  quint: ['Strong ease-out', 5],
+  cubic: ['Ease-out', 3],
+  sine: ['Gentle ease-out', 0],
+};
+
+export function kitchenEntrancePose(settings, progress) {
+  if (progress >= 1) return { scale: 1, rotation: 0 };
+  const power = entranceEasings[settings.entranceEasing][1];
+  const ease = t => power ? 1 - (1 - t) ** power : Math.sin(t * Math.PI / 2);
+  const peak = 1 + settings.entranceOvershoot / 100;
+  const start = settings.entranceScale / 100;
+  const scale = progress < .72 ? start + (peak - start) * ease(progress / .72)
+    : peak + (1 - peak) * ease((progress - .72) / .28);
+  return { scale, rotation: -settings.entranceRotation * Math.PI / 180 * (1 - ease(progress)) };
+}
+
 export const appearanceGroups = [
+  ['Entrance animation', [
+    ['entranceEnabled', 'Enable entrance', 'checkbox'],
+    ['entranceDuration', 'Duration', 'range', 100, 1500, 10, ' ms'],
+    ['entranceScale', 'Starting scale', 'range', 0, 100, 1, '%'],
+    ['entranceRotation', 'Rotation', 'range', -720, 720, 5, '°'],
+    ['entranceOvershoot', 'Overshoot', 'range', 0, 12, .5, '%'],
+    ['entranceEasing', 'Easing', 'select'],
+  ]],
   ['Background', [
     ['base', 'Base color', 'color'],
     ['glow', 'Gradient highlight', 'color'],
@@ -70,7 +104,7 @@ export const appearanceGroups = [
 ];
 
 export function kitchenAppearance(saved) {
-  const settings = { ...(saved ? previousTomato : tomato) };
+  const settings = { ...(saved ? previousTomato : tomato), ...entranceDefaults };
   for (const [, fields] of appearanceGroups) {
     for (const [key, , type, min, max] of fields) {
       const value = saved?.[key];
@@ -78,6 +112,8 @@ export function kitchenAppearance(saved) {
         settings[key] = value.toLowerCase();
       } else if (type === 'range' && Number.isFinite(value)) {
         settings[key] = Math.min(max, Math.max(min, value));
+      } else if (type === 'select' && Object.hasOwn(entranceEasings, value)) {
+        settings[key] = value;
       } else if (type === 'checkbox' && typeof value === 'boolean') {
         settings[key] = value;
       }

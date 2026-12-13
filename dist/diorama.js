@@ -6,6 +6,7 @@ import { experienceURL, magnetURL, projectURL, resumeURL } from './portfolio-pag
 import { BLOCKS, TILE_SIZE } from './kitchen-layout.js?v=food-polish';
 import { FOOD_MODELS } from './food-specs.js?v=food-polish';
 import { makeKitchenMotion, motionPreference, runVisibleAnimation } from './kitchen-motion.js?v=cookbook-page-depth';
+import { kitchenAppearance, kitchenEntrancePose } from './kitchen-appearance.js';
 
 function shadowTexture(color = '#584332', softness = 60) {
   const texture = document.createElement('canvas');
@@ -360,7 +361,55 @@ export function createKitchenViewport(canvas, { onRender, editor = false, captur
     if (redraw) render(false, false);
   }
 
-  function update(layout, { fit = true, selected = null } = {}) {
+  let entranceFrame;
+  let entranceRoom;
+  let entranceScale;
+  let entranceHeading;
+
+  function finishEntrance() {
+    if (!entranceRoom) return;
+    cancelAnimationFrame(entranceFrame);
+    entranceRoom.scale.copy(entranceScale);
+    entranceRoom.rotation.y = entranceHeading;
+    entranceRoom = undefined;
+    render(false, true);
+    onRender?.();
+  }
+
+  function playEntrance(settings, redraw = true) {
+    finishEntrance();
+    if (!kitchen || !settings.entranceEnabled) return;
+    entranceRoom = kitchen.room;
+    entranceScale = entranceRoom.scale.clone();
+    entranceHeading = entranceRoom.rotation.y;
+    let start;
+    function pose(progress) {
+      const { scale, rotation } = kitchenEntrancePose(settings, progress);
+      entranceRoom.scale.copy(entranceScale).multiplyScalar(scale);
+      entranceRoom.rotation.y = entranceHeading + rotation;
+    }
+    function step(now) {
+      start ??= now;
+      const progress = Math.max(0, (now - start) / settings.entranceDuration);
+      if (progress >= 1) {
+        finishEntrance();
+        return;
+      }
+      pose(progress);
+      render(false, true);
+      onRender?.();
+      entranceFrame = requestAnimationFrame(step);
+    }
+    pose(0);
+    if (redraw) {
+      render(false, true);
+      onRender?.();
+    }
+    entranceFrame = requestAnimationFrame(step);
+  }
+
+  function update(layout, { fit = true, selected = null, entrance } = {}) {
+    finishEntrance();
     if (kitchen) {
       clearGhost();
       highlight(null, false);
@@ -379,6 +428,7 @@ export function createKitchenViewport(canvas, { onRender, editor = false, captur
       kitchen.room.add(grid, footprint);
     }
     highlight(selected, false);
+    if (entrance) playEntrance(entrance, false);
     render(!stableFraming || fit || !framedWidth, true);
     return kitchen;
   }
@@ -512,7 +562,7 @@ export function createKitchenViewport(canvas, { onRender, editor = false, captur
 
   new ResizeObserver(() => render(!stableFraming)).observe(canvas);
   return {
-    update, pick, point, highlight, project, facing, render, showGrid, previewFootprint, footprintBounds, setAppearance, surfaceGuide,
+    update, pick, point, highlight, project, facing, render, showGrid, previewFootprint, footprintBounds, setAppearance, surfaceGuide, playEntrance, finishEntrance,
     selectionAnchor(id) {
       const entry = kitchen?.entries.get(id);
       if (!entry) return null;
@@ -684,7 +734,7 @@ function positionControls(viewport, stage, controls) {
   }
 }
 
-export function mountKitchen(stage, motionControl, { layout, content, resume, appearance, sandbox = false }) {
+export function mountKitchen(stage, motionControl, { layout, content, resume, appearance, sandbox = false, entrance = false }) {
   const canvas = stage.querySelector('canvas');
   const controls = [];
   const presentations = [];
@@ -698,8 +748,10 @@ export function mountKitchen(stage, motionControl, { layout, content, resume, ap
     compact: true, appearance,
     onRender() { positionControls(viewport, stage, controls); },
   });
-  const kitchen = viewport.update(layout);
   const preference = motionPreference(motionControl);
+  const kitchen = viewport.update(layout, {
+    entrance: entrance && !preference.reduced ? kitchenAppearance(appearance) : undefined,
+  });
   const motion = makeKitchenMotion(kitchen, layout);
   const doorAngles = motion.fridges.map(({ door }) => door.rotation.y);
   function positionMovingControls() {
@@ -716,6 +768,7 @@ export function mountKitchen(stage, motionControl, { layout, content, resume, ap
   function updateMotion() {
     loop.setEnabled(!preference.reduced);
     if (preference.reduced) {
+      viewport.finishEntrance();
       viewport.guide(undefined, true);
       motion.reset();
       for (const presentation of presentations) presentation.setStaticPose();
@@ -966,6 +1019,9 @@ export function mountKitchen(stage, motionControl, { layout, content, resume, ap
   viewport.render();
   return {
     setAppearance: viewport.setAppearance,
+    replayEntrance(settings) {
+      if (!preference.reduced) viewport.playEntrance(kitchenAppearance(settings));
+    },
     highlightBlock: viewport.highlight,
     editorHit(event) {
       const id = viewport.pick(event);
