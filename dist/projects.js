@@ -225,21 +225,15 @@ export const PROJECTS = {
         {
           "title": "The Ore Exchange",
           "href": "https://github.com/braydenwatt/the-ore-exchange"
-        }
-      ],
-      "external": [
+        },
         {
           "title": "Item Track",
           "href": "https://github.com/braydenwatt/item-track"
-        }
-      ],
-      "external": [
+        },
         {
           "title": "Team Colors",
           "href": "https://github.com/braydenwatt/team-colors"
-        }
-      ],
-      "external": [
+        },
         {
           "title": "aMAZEing datapack",
           "href": "https://github.com/braydenwatt/aMAZEing"
