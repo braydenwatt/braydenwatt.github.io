@@ -37,7 +37,7 @@ export const appearancePresets = {
 
 const entranceDefaults = {
   entranceEnabled: true,
-  entranceDuration: 500,
+  entranceDuration: 1000,
   entranceScale: 0,
   entranceRotation: 360,
   entranceOvershoot: 2,

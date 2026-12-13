@@ -1,6 +1,6 @@
 import { paperRoute, renderPaper, resumeURL } from './portfolio-page.js';
 import { readAppliedLayout, readDraftLayout } from './kitchen-layout.js?v=food-polish';
-import { portfolioContent, resumeDestination, webLink } from './portfolio-content.js';
+import { fridgeDecorations, imageSource, portfolioContent, resumeDestination, webLink } from './portfolio-content.js';
 import { dishProjectIds } from './projects.js';
 import { kitchenAppearance, paintKitchenAppearance } from './kitchen-appearance.js';
 import { kitchenOnboarding } from './onboarding.js?v=fridge-magnet-guard';
@@ -46,7 +46,7 @@ function animateSign(settings) {
   signEntrance = sign.animate([
     { opacity: 0, transform: 'translateY(10px)' },
     { opacity: 1, transform: 'translateY(0)' },
-  ], { duration: Math.min(400, settings.entranceDuration), easing: 'cubic-bezier(.2,.75,.25,1)' });
+  ], { duration: settings.entranceDuration, easing: 'cubic-bezier(.2,.75,.25,1)' });
 }
 
 function replayEntrance(settings) {
@@ -352,8 +352,23 @@ if (preview) {
   });
 } else sync();
 
-import('./diorama.js?v=cookbook-color')
-  .then(({ mountKitchen }) => {
+async function waitForHomepageAssets() {
+  if (preview || paper.open || location.pathname !== '/') return;
+  const images = new Set(layout.blocks.filter(block => block.type === 'fridge')
+    .flatMap(block => fridgeDecorations(block).map(item => imageSource(item.image))).filter(Boolean));
+  const artwork = [...images].map(async src => {
+    const photo = new Image();
+    if (src.startsWith('http')) photo.crossOrigin = 'anonymous';
+    photo.src = src;
+    try { await photo.decode(); } catch { /* The model can render its fallback artwork. */ }
+  });
+  const page = document.readyState === 'complete' ? Promise.resolve()
+    : new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
+  await Promise.all([page.then(() => document.fonts.ready), ...artwork]);
+}
+
+Promise.all([import('./diorama.js?v=cookbook-color'), waitForHomepageAssets()])
+  .then(([{ mountKitchen }]) => {
     const entrance = !preview && !paper.open && location.pathname === '/';
     const waitingForScene = document.documentElement.classList.contains('sign-entrance-pending')
       && getComputedStyle(sign).opacity === '0';
