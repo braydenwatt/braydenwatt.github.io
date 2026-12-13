@@ -349,7 +349,7 @@ async function waitForHomepageAssets() {
   await Promise.all([page.then(() => document.fonts.ready), ...artwork]);
 }
 
-Promise.all([import('./diorama.js?v=cookbook-color'), waitForHomepageAssets()])
+Promise.all([import('./diorama.js?v=entrance-hotspots'), waitForHomepageAssets()])
   .then(async ([{ mountKitchen }]) => {
     if (!preview && !paper.open && location.pathname === '/' && appearance.entranceEnabled && !reducedMotion()) {
       await new Promise(resolve => setTimeout(resolve, 750));

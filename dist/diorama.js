@@ -376,7 +376,7 @@ export function createKitchenViewport(canvas, { onRender, editor = false, captur
     onRender?.();
   }
 
-  function playEntrance(settings, redraw = true) {
+  function playEntrance(settings) {
     finishEntrance();
     if (!kitchen || !settings.entranceEnabled) return;
     entranceRoom = kitchen.room;
@@ -401,14 +401,12 @@ export function createKitchenViewport(canvas, { onRender, editor = false, captur
       entranceFrame = requestAnimationFrame(step);
     }
     pose(0);
-    if (redraw) {
-      render(false, true);
-      onRender?.();
-    }
+    render(false, true);
+    onRender?.();
     entranceFrame = requestAnimationFrame(step);
   }
 
-  function update(layout, { fit = true, selected = null, entrance } = {}) {
+  function update(layout, { fit = true, selected = null } = {}) {
     finishEntrance();
     if (kitchen) {
       clearGhost();
@@ -428,7 +426,6 @@ export function createKitchenViewport(canvas, { onRender, editor = false, captur
       kitchen.room.add(grid, footprint);
     }
     highlight(selected, false);
-    if (entrance) playEntrance(entrance, false);
     render(!stableFraming || fit || !framedWidth, true);
     return kitchen;
   }
@@ -749,9 +746,7 @@ export function mountKitchen(stage, motionControl, { layout, content, resume, ap
     onRender() { positionControls(viewport, stage, controls); },
   });
   const preference = motionPreference(motionControl);
-  const kitchen = viewport.update(layout, {
-    entrance: entrance && !preference.reduced ? kitchenAppearance(appearance) : undefined,
-  });
+  const kitchen = viewport.update(layout);
   const motion = makeKitchenMotion(kitchen, layout);
   const doorAngles = motion.fridges.map(({ door }) => door.rotation.y);
   function positionMovingControls() {
@@ -1017,6 +1012,8 @@ export function mountKitchen(stage, motionControl, { layout, content, resume, ap
   }
   updateMotion();
   viewport.render();
+  // Build the interaction anchors before scaling the room to zero.
+  if (entrance && !preference.reduced) viewport.playEntrance(kitchenAppearance(appearance));
   return {
     setAppearance: viewport.setAppearance,
     replayEntrance(settings) {
