@@ -30,11 +30,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #795641; outline-offs
   padding: .8rem .5rem max(.8rem, env(safe-area-inset-bottom));
 }
 .kitchen-sign { flex: none; text-align: center; z-index: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .sign-entrance-pending .kitchen-sign:not(:focus-within) {
-    opacity: 0;
-  }
-}
 .signature {
   margin: 0 0 .28rem;
   color: var(--appearance-signature, var(--rust));
