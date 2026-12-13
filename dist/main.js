@@ -19,6 +19,7 @@ const kitchenURL = preview ? '/?layout=draft&editorPreview=1'
   : params.get('layout') === 'draft' ? '/?layout=draft' : '/';
 let layout = preview?.layout ?? (params.get('layout') === 'draft' ? readDraftLayout() : readAppliedLayout());
 let appearance = kitchenAppearance(layout.appearance);
+if (!appearance.entranceEnabled || reducedMotion()) document.documentElement.classList.remove('sign-entrance-pending');
 paintKitchenAppearance(document.body, appearance);
 let content = portfolioContent(layout);
 if (params.get('layout') !== 'draft') {
@@ -36,6 +37,26 @@ let resumeLoad;
 let projectId;
 let kitchen;
 let pendingEntrance;
+let signEntrance;
+const sign = document.querySelector('.kitchen-sign');
+
+function animateSign(settings) {
+  signEntrance?.cancel();
+  if (!settings.entranceEnabled || reducedMotion() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  signEntrance = sign.animate([
+    { opacity: 0, transform: 'translateY(10px)' },
+    { opacity: 1, transform: 'translateY(0)' },
+  ], { duration: Math.min(400, settings.entranceDuration), easing: 'cubic-bezier(.2,.75,.25,1)' });
+}
+
+function replayEntrance(settings) {
+  kitchen.replayEntrance(settings);
+  animateSign(settings);
+}
+
+motionControl.addEventListener('change', () => {
+  if (reducedMotion()) signEntrance?.cancel();
+});
 let previewEditing = false;
 let previewSelection;
 function setPreviewSceneMode({ editing, selected }) {
@@ -293,7 +314,7 @@ if (preview) {
     if (event.origin !== location.origin || event.source !== parent) return;
     if (event.data?.type === 'kitchen-editor-preview') showEditorPreview(event.data);
     else if (event.data?.type === 'kitchen-editor-entrance') {
-      if (kitchen) kitchen.replayEntrance(event.data.settings);
+      if (kitchen) replayEntrance(event.data.settings);
       else pendingEntrance = event.data.settings;
     }
     else if (event.data?.type === 'kitchen-editor-scene-mode') setPreviewSceneMode(event.data);
@@ -333,16 +354,20 @@ if (preview) {
 
 import('./diorama.js?v=cookbook-color')
   .then(({ mountKitchen }) => {
-    kitchen = mountKitchen(stage, motionControl, {
-      layout, content, resume, appearance, entrance: !preview && !paper.open && location.pathname === '/',
-    });
-    if (pendingEntrance) kitchen.replayEntrance(pendingEntrance);
+    const entrance = !preview && !paper.open && location.pathname === '/';
+    const waitingForScene = document.documentElement.classList.contains('sign-entrance-pending')
+      && getComputedStyle(sign).opacity === '0';
+    kitchen = mountKitchen(stage, motionControl, { layout, content, resume, appearance, entrance });
+    document.documentElement.classList.remove('sign-entrance-pending');
+    if (pendingEntrance) replayEntrance(pendingEntrance);
+    else if (entrance && waitingForScene) animateSign(appearance);
     if (previewEditing) kitchen.highlightBlock(previewSelection);
     kitchen.presentProject(projectId);
     kitchen.presentCookbook(paper.open && (paper.dataset.kind === 'cookbook' || history.state?.fromCookbook === true), opener);
     onboarding.connect(kitchen, !paper.open);
   })
   .catch(error => {
+    document.documentElement.classList.remove('sign-entrance-pending');
     console.warn('Kitchen scene could not start', error);
     stage.querySelector('.scene-fallback').hidden = false;
     stage.classList.add('fallback');
