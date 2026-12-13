@@ -19,6 +19,8 @@ const kitchenURL = preview ? '/?layout=draft&editorPreview=1'
   : params.get('layout') === 'draft' ? '/?layout=draft' : '/';
 let layout = preview?.layout ?? (params.get('layout') === 'draft' ? readDraftLayout() : readAppliedLayout());
 let appearance = kitchenAppearance(layout.appearance);
+const rootClasses = document.documentElement.classList;
+if (!appearance.entranceEnabled || reducedMotion()) rootClasses.remove('kitchen-sign-pending');
 paintKitchenAppearance(document.body, appearance);
 let content = portfolioContent(layout);
 if (params.get('layout') !== 'draft') {
@@ -354,6 +356,10 @@ Promise.all([import('./diorama.js?v=cookbook-color'), waitForHomepageAssets()])
     }
     const entrance = !preview && !paper.open && location.pathname === '/';
     kitchen = mountKitchen(stage, motionControl, { layout, content, resume, appearance, entrance });
+    if (rootClasses.contains('kitchen-sign-pending') && entrance && appearance.entranceEnabled && !reducedMotion()) {
+      rootClasses.add('animate-kitchen-sign');
+    }
+    rootClasses.remove('kitchen-sign-pending');
     if (pendingEntrance) kitchen.replayEntrance(pendingEntrance);
     if (previewEditing) kitchen.highlightBlock(previewSelection);
     kitchen.presentProject(projectId);
@@ -361,6 +367,7 @@ Promise.all([import('./diorama.js?v=cookbook-color'), waitForHomepageAssets()])
     onboarding.connect(kitchen, !paper.open);
   })
   .catch(error => {
+    rootClasses.remove('kitchen-sign-pending');
     console.warn('Kitchen scene could not start', error);
     stage.querySelector('.scene-fallback').hidden = false;
     stage.classList.add('fallback');
