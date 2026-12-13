@@ -368,7 +368,10 @@ async function waitForHomepageAssets() {
 }
 
 Promise.all([import('./diorama.js?v=cookbook-color'), waitForHomepageAssets()])
-  .then(([{ mountKitchen }]) => {
+  .then(async ([{ mountKitchen }]) => {
+    if (!preview && !paper.open && location.pathname === '/' && appearance.entranceEnabled && !reducedMotion()) {
+      await new Promise(resolve => setTimeout(resolve, 750));
+    }
     const entrance = !preview && !paper.open && location.pathname === '/';
     const waitingForScene = document.documentElement.classList.contains('sign-entrance-pending')
       && getComputedStyle(sign).opacity === '0';
