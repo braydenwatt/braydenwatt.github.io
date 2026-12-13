@@ -36,6 +36,9 @@ let resumeLoad;
 let projectId;
 let kitchen;
 let pendingEntrance;
+let previewEditing = false;
+let previewSelection;
+
 function setPreviewSceneMode({ editing, selected }) {
   previewEditing = editing;
   previewSelection = selected;
