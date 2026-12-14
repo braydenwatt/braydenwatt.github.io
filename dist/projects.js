@@ -52,30 +52,6 @@ export const PROJECTS = {
       },
     ],
   },
-  'repurposed-macbook': {
-    "title": "MacBook server",
-    "summary": "A custom split enclosure for a MacBook Pro A1990 home server conversion.",
-    "dates": {
-      "start": "2026-12",
-      "ongoing": true
-    },
-    "categories": [
-      "Hardware",
-      "CAD"
-    ],
-    "technologies": [
-      "Onshape",
-      "3D printing"
-    ],
-    "cover": {
-      "src": "/assets/portfolio/a1990-enclosure.jpg",
-      "alt": "CAD rendering of the split enclosure for the MacBook logic board",
-      "caption": ""
-    },
-    "links": {
-      "repository": "https://github.com/braydenwatt/a1990-enclosure"
-    }
-  },
   amazeing: {
     title: 'aMAZEing',
     summary: 'A procedural maze generator explored in a Minecraft datapack, Pygame, and Unity.',
@@ -243,7 +219,7 @@ export const PROJECTS = {
   },
   'custom-computer-hardware': {
     title: 'Custom computer hardware',
-    collection: ['repurposed-macbook', 'custom-gpu-shroud'],
+    collection: ['custom-gpu-shroud'],
   },
   'custom-gpu-shroud': { title: 'Custom GPU shroud', categories: ['Side projects'] },
   'dtc-project': { title: 'DTC project', categories: ['Side projects'] },
