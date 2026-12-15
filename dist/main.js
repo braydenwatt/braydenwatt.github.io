@@ -156,7 +156,7 @@ function openPaper(route, anchor, { refresh = false, editing = false } = {}) {
   }
   paper.querySelector('.paper-content').scrollTop = scroll ?? history.state?.paperScroll ?? 0;
   if (!editing) paper.querySelector('#paper-title').focus({ preventScroll: true });
-  document.title = route.title + ' — The Kitchen';
+  document.title = 'Brayden Watt';
   if (!editing && !reducedMotion()) {
     const start = magnetPose(physical) ?? {
       opacity: physical ? .75 : 0,
@@ -184,7 +184,7 @@ function closePaper() {
     paper.close();
     paper.replaceChildren();
     setLifted(undefined);
-    document.title = 'Brayden Watt — The Kitchen';
+    document.title = 'Brayden Watt';
     (opener?.isConnected ? opener : title).focus({ preventScroll: true });
     opener = null;
   }

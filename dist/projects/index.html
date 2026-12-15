@@ -4,12 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore Brayden Watt’s projects in a miniature kitchen.">
-  <title>Cookbook — The Kitchen</title>
-  <link rel="stylesheet" href="/style.css?v=retro-finish">
+  <title>Brayden Watt</title>
+  <link rel="stylesheet" href="/style.css?v=synced-entrance">
   <link rel="stylesheet" href="/kitchen-appearance.css">
   <link rel="stylesheet" href="/kitchen-paper.css?v=kitchen-screen-fit">
   <link rel="stylesheet" href="/onboarding.css?v=retro-finish">
-  <script type="module" src="/main.js?v=apply-cookbook"></script>
+  <script>
+    const query = new URLSearchParams(location.search);
+    if (location.pathname === '/' && !['project', 'magnet', 'editorPreview'].some(key => query.has(key))) {
+      let reduced = false;
+      try { reduced = localStorage.getItem('kitchen-reduce-motion') === 'on'; } catch {}
+      if (!reduced) document.documentElement.classList.add('kitchen-sign-pending');
+    }
+  </script>
+  <script type="module" src="/main.js?v=entrance-hotspots" onerror="document.documentElement.classList.remove('kitchen-sign-pending')"></script>
 </head>
 <body class="kitchen-appearance">
   <a class="skip-link" href="#kitchen-title">Skip to content</a>
