@@ -6,6 +6,7 @@ import { kitchenAppearance, paintKitchenAppearance } from './kitchen-appearance.
 import { kitchenOnboarding } from './onboarding.js?v=fridge-magnet-guard';
 
 const stage = document.querySelector('.workstation');
+const loader = stage.querySelector('.kitchen-loader');
 const paper = document.querySelector('#kitchen-paper');
 const title = document.querySelector('#kitchen-title');
 const motionControl = document.querySelector('#reduce-motion');
@@ -20,6 +21,7 @@ const kitchenURL = preview ? '/?layout=draft&editorPreview=1'
 let layout = preview?.layout ?? (params.get('layout') === 'draft' ? readDraftLayout() : readAppliedLayout());
 let appearance = kitchenAppearance(layout.appearance);
 const rootClasses = document.documentElement.classList;
+if (reducedMotion()) rootClasses.add('kitchen-loader-static');
 if (!appearance.entranceEnabled || reducedMotion()) rootClasses.remove('kitchen-sign-pending');
 paintKitchenAppearance(document.body, appearance);
 let content = portfolioContent(layout);
@@ -351,8 +353,15 @@ async function waitForHomepageAssets() {
 
 Promise.all([import('./diorama.js?v=entrance-hotspots'), waitForHomepageAssets()])
   .then(async ([{ mountKitchen }]) => {
-    if (!preview && !paper.open && location.pathname === '/' && appearance.entranceEnabled && !reducedMotion()) {
-      await new Promise(resolve => setTimeout(resolve, 750));
+    const showCompletion = loader && getComputedStyle(loader).visibility === 'visible'
+      && !reducedMotion();
+    if (showCompletion) {
+      const level = loader.querySelector('.kitchen-loader-level');
+      const from = getComputedStyle(level).transform;
+      loader.classList.add('is-complete');
+      await level.animate([{ transform: from }, { transform: 'translateY(2px)' }], {
+        duration: 150, easing: 'ease-out',
+      }).finished;
     }
     const entrance = !preview && !paper.open && location.pathname === '/';
     kitchen = mountKitchen(stage, motionControl, { layout, content, resume, appearance, entrance });
@@ -365,9 +374,11 @@ Promise.all([import('./diorama.js?v=entrance-hotspots'), waitForHomepageAssets()
     kitchen.presentProject(projectId);
     kitchen.presentCookbook(paper.open && (paper.dataset.kind === 'cookbook' || history.state?.fromCookbook === true), opener);
     onboarding.connect(kitchen, !paper.open);
+    if (showCompletion) loader.classList.add('is-leaving');
+    rootClasses.remove('kitchen-loading');
   })
   .catch(error => {
-    rootClasses.remove('kitchen-sign-pending');
+    rootClasses.remove('kitchen-sign-pending', 'kitchen-loading');
     console.warn('Kitchen scene could not start', error);
     stage.querySelector('.scene-fallback').hidden = false;
     stage.classList.add('fallback');
